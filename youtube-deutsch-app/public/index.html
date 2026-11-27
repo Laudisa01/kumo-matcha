@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>YT Deutsch</title>
+  <meta name="description" content="YouTube schauen – englische Videos werden live auf Deutsch gesprochen.">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="YT Deutsch">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand" data-link aria-label="Startseite">
+      <img src="/icons/icon-192.png" alt="" width="30" height="30">
+      <span>YT <b>Deutsch</b></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" name="q" placeholder="Suchen oder YouTube-Link einfügen" autocomplete="off" enterkeyhint="search" aria-label="Suche">
+      <button type="submit" aria-label="Suchen">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16c1.6 0 3.1-.6 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+    </form>
+    <button class="icon-btn" id="settingsBtn" aria-label="Einstellungen">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.9c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+    </button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <section class="sheet" id="settingsSheet" aria-label="Einstellungen" hidden>
+    <div class="sheet-handle"></div>
+    <h2>Einstellungen</h2>
+
+    <label class="set-row switch">
+      <span>Englische Videos automatisch auf Deutsch</span>
+      <input type="checkbox" id="set-autoStart">
+    </label>
+
+    <label class="set-row col">
+      <span>Originalton <b id="out-originalVolume"></b></span>
+      <input type="range" id="set-originalVolume" min="0" max="100" step="5">
+      <small>0 % = Originalsprache komplett weg. Ca. 15 % = Musik leise im Hintergrund.</small>
+    </label>
+
+    <label class="set-row col">
+      <span>Lautstärke deutsche Stimme <b id="out-voiceVolume"></b></span>
+      <input type="range" id="set-voiceVolume" min="10" max="100" step="5">
+    </label>
+
+    <label class="set-row col">
+      <span>Sprechtempo <b id="out-rate"></b></span>
+      <input type="range" id="set-rate" min="0.8" max="1.6" step="0.05">
+    </label>
+
+    <div class="set-row col">
+      <label for="set-voiceName">Stimme</label>
+      <div class="inline">
+        <select id="set-voiceName"><option value="">Automatisch (beste deutsche Stimme)</option></select>
+        <button type="button" class="btn" id="testVoice">▶ Anhören</button>
+      </div>
+    </div>
+
+    <label class="set-row switch">
+      <span>Deutsche Untertitel anzeigen</span>
+      <input type="checkbox" id="set-showSubs">
+    </label>
+
+    <button type="button" class="btn primary wide" id="closeSheet">Fertig</button>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/dub.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
