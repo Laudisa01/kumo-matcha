@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Deutsch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <h1>YouTube Deutsch</h1>
+  </header>
+
+  <label class="row switch">
+    <span>Automatisch bei englischen Videos</span>
+    <input type="checkbox" id="autoStart">
+  </label>
+
+  <label class="row col">
+    <span>Originalton während der Übersetzung <b id="originalVolumeOut"></b></span>
+    <input type="range" id="originalVolume" min="0" max="100" step="5">
+    <small>0 % = Originalsprache komplett weg. Etwas höher lässt Musik/Geräusche leise mitlaufen.</small>
+  </label>
+
+  <label class="row col">
+    <span>Lautstärke deutsche Stimme <b id="voiceVolumeOut"></b></span>
+    <input type="range" id="voiceVolume" min="10" max="100" step="5">
+  </label>
+
+  <label class="row col">
+    <span>Sprechtempo <b id="rateOut"></b></span>
+    <input type="range" id="rate" min="0.8" max="1.6" step="0.05">
+  </label>
+
+  <label class="row col">
+    <span>Stimme</span>
+    <div class="inline">
+      <select id="voiceName"><option value="">Automatisch (beste deutsche Stimme)</option></select>
+      <button type="button" id="testVoice" title="Stimme anhören">▶</button>
+    </div>
+  </label>
+
+  <label class="row col">
+    <span>Übersetzung</span>
+    <select id="engine">
+      <option value="youtube">YouTube-Übersetzung (Standard)</option>
+      <option value="chrome">Chrome-Übersetzer auf dem Gerät (ganze Sätze)</option>
+    </select>
+  </label>
+
+  <label class="row switch">
+    <span>Deutsche Untertitel einblenden</span>
+    <input type="checkbox" id="showSubs">
+  </label>
+
+  <p class="hint">Im Video unten rechts auf <b>DE</b> klicken, um die Übersetzung ein- oder auszuschalten.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

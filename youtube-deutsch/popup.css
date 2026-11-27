@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg: #fff; --fg: #0f0f0f; --muted: #606060; --line: #e5e5e5; --accent: #cc0000; }
+@media (prefers-color-scheme: dark) { :root { --bg: #212121; --fg: #f1f1f1; --muted: #aaa; --line: #3a3a3a; --accent: #ff4e45; } }
+* { box-sizing: border-box; }
+body { margin: 0; width: 320px; padding: 14px 16px; background: var(--bg); color: var(--fg); font: 13px/1.4 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+h1 { font-size: 16px; margin: 0; }
+.row { display: flex; padding: 10px 0; border-bottom: 1px solid var(--line); gap: 6px; }
+.row.switch { justify-content: space-between; align-items: center; }
+.row.col { flex-direction: column; }
+.row b { color: var(--accent); font-weight: 600; }
+small, .hint { color: var(--muted); font-size: 12px; }
+.hint { margin: 10px 0 0; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+select { width: 100%; padding: 5px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.inline { display: flex; gap: 6px; }
+button { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; cursor: pointer; padding: 0 10px; }
