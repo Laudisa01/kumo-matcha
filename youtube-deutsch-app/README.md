@@ -34,7 +34,29 @@ Die zweite Adresse öffnest du auf dem Handy. Handy und PC müssen dafür im sel
 - **iPhone (Safari):** Teilen-Knopf → „Zum Home-Bildschirm“
 - **Android (Chrome):** Menü ⋮ → „Zum Startbildschirm hinzufügen“ bzw. „App installieren“
 
-## Im Internet bereitstellen (von überall erreichbar)
+## Kostenlos online stellen (Render.com)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/laudisa01/kumo-matcha/tree/claude/practical-tesla-1fj1kt)
+
+1. Auf den Knopf oben klicken und kostenlos mit dem GitHub-Konto bei Render anmelden.
+2. Render liest die Datei `render.yaml` und schlägt den Dienst **yt-deutsch** (Plan „Free“) vor.
+   Mit **„Apply“** bzw. **„Deploy Blueprint“** bestätigen.
+3. Nach 2–3 Minuten erscheint die Adresse, z. B. `https://yt-deutsch.onrender.com`.
+   Diese Adresse auf dem Handy öffnen.
+
+Falls der Knopf nicht klappt, geht es auch von Hand: Render-Dashboard → **New → Web Service** → Repo
+`kumo-matcha` wählen. Danach diese Werte eintragen:
+
+- Branch: `claude/practical-tesla-1fj1kt`
+- Root Directory: `youtube-deutsch-app`
+- Build Command: `npm install`
+- Start Command: `node server.js`
+- Instance Type: **Free**
+
+Beim kostenlosen Tarif „schläft“ die App nach 15 Minuten ohne Besucher ein.
+Der erste Aufruf danach dauert deshalb etwa 1 Minute.
+
+## Andere Anbieter
 
 Die App ist ein kleiner Node-Server und kann z. B. bei Render, Railway, Fly.io oder auf einem
 eigenen Server laufen. Ein `Dockerfile` liegt bei.
