@@ -68,13 +68,22 @@ const server = http.createServer(async (req, res) => {
       const cont = url.searchParams.get("continuation");
       if (!q && !cont) return sendJson(res, 400, { error: "Suchbegriff fehlt" });
       const data = await cached(`s:${q}:${cont || ""}`, 10 * 60e3, () => yt.search(q, cont));
+      console.log(`[suche] "${q}" -> ${data.items.length} Videos`);
       return sendJson(res, 200, data);
     }
     if (p === "/api/dub") {
       const v = url.searchParams.get("v") || "";
       if (!VIDEO_ID.test(v)) return sendJson(res, 400, { error: "Ungültige Video-ID" });
-      const data = await cached(`d:${v}`, 6 * 3600e3, () => yt.getDub(v));
-      return sendJson(res, 200, data);
+      const t0 = Date.now();
+      const trace = [];
+      try {
+        const data = await cached(`d:${v}`, 6 * 3600e3, () => yt.getDub(v, trace));
+        console.log(`[dub] ${v} OK ${data.method}, ${data.cues.length} Sätze, ${Date.now() - t0} ms | ${trace.join(" | ")}`);
+        return sendJson(res, 200, data);
+      } catch (err) {
+        console.log(`[dub] ${v} FEHLER ${err.message} | ${trace.join(" | ")}`);
+        throw err;
+      }
     }
     if (p === "/api/health") return sendJson(res, 200, { ok: true });
     if (p.startsWith("/api/")) return sendJson(res, 404, { error: "Unbekannt" });
@@ -91,6 +100,13 @@ if (require.main === module) {
     const ips = Object.values(nets).flat().filter((n) => n && n.family === "IPv4" && !n.internal).map((n) => n.address);
     console.log(`YouTube Deutsch läuft:  http://localhost:${PORT}`);
     for (const ip of ips) console.log(`Auf dem Handy (gleiches WLAN):  http://${ip}:${PORT}`);
+    // Selbsttest: kann dieser Server Untertitel von YouTube holen?
+    if (process.env.SELFTEST_VIDEO) {
+      const trace = [];
+      yt.getDub(process.env.SELFTEST_VIDEO, trace)
+        .then((d) => console.log(`[selbsttest] OK ${d.method}, ${d.cues.length} Sätze: "${(d.cues[0] || {}).t}" | ${trace.join(" | ")}`))
+        .catch((e) => console.log(`[selbsttest] FEHLER ${e.message} | ${trace.join(" | ")}`));
+    }
   });
 }
 

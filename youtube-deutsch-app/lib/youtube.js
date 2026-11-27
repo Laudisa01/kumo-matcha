@@ -88,7 +88,8 @@ async function search(query, continuation) {
 }
 
 // ------------------------------------------------------------------ Video-Infos & Untertitel
-async function playerInfo(videoId) {
+async function playerInfo(videoId, trace = []) {
+  const names = ["android", "web", "watch-seite"];
   const attempts = [
     () => innertube("player", { videoId, contentCheckOk: true, racyCheckOk: true }, ANDROID_CLIENT, ANDROID_UA),
     () => innertube("player", { videoId, contentCheckOk: true, racyCheckOk: true }, WEB_CLIENT),
@@ -102,13 +103,16 @@ async function playerInfo(videoId) {
   ];
   let best = null;
   let lastErr = null;
-  for (const attempt of attempts) {
+  for (const [n, attempt] of attempts.entries()) {
     try {
       const pr = await attempt();
       const tracks = findAll(pr, "captionTracks")[0];
+      const ps = pr && pr.playabilityStatus;
+      trace.push(`player/${names[n]}: ${ps ? ps.status : "?"}${ps && ps.reason ? " (" + ps.reason + ")" : ""}, Untertitel-Spuren: ${tracks ? tracks.length : 0}`);
       if (tracks && tracks.length) return pr;
       if (!best && pr && pr.videoDetails) best = pr;
     } catch (err) {
+      trace.push(`player/${names[n]}: Fehler ${err.message}`);
       lastErr = err;
     }
   }
@@ -148,7 +152,7 @@ function pickTrack(tracks) {
   return any ? { track: any, translate: !any.lang.startsWith("de") } : null;
 }
 
-async function fetchTrack(baseUrl, tlang) {
+async function fetchTrack(baseUrl, tlang, trace = []) {
   const base = new URL(baseUrl, YT);
   const variants = [];
   for (const fmt of ["json3", null]) {
@@ -161,10 +165,13 @@ async function fetchTrack(baseUrl, tlang) {
   for (const url of variants) {
     try {
       const res = await fetch(url, { headers: headers() });
-      if (!res.ok) continue;
-      const cues = parseCaptions(await res.text());
+      const body = res.ok ? await res.text() : "";
+      const cues = res.ok ? parseCaptions(body) : [];
+      trace.push(`timedtext ${new URL(url).searchParams.get("fmt") || "xml"}${tlang ? "+" + tlang : ""}: HTTP ${res.status}, ${body.length} Bytes, ${cues.length} Sätze`);
       if (cues.length) return cues;
-    } catch (_) {}
+    } catch (err) {
+      trace.push(`timedtext: Fehler ${err.message}`);
+    }
   }
   return [];
 }
@@ -226,8 +233,8 @@ async function translateBatch(batch, from, to) {
   return res;
 }
 
-async function getDub(videoId) {
-  const pr = await playerInfo(videoId);
+async function getDub(videoId, trace = []) {
+  const pr = await playerInfo(videoId, trace);
   const info = describe(pr);
   const spokenGerman = info.tracks.some((t) => t.kind === "asr" && t.lang.startsWith("de"));
   const result = {
@@ -246,13 +253,13 @@ async function getDub(videoId) {
   if (choice) {
     result.sourceLang = choice.track.lang;
     if (!choice.translate) {
-      cues = await fetchTrack(choice.track.baseUrl, null);
+      cues = await fetchTrack(choice.track.baseUrl, null, trace);
       result.method = "de-untertitel";
     } else {
-      cues = await fetchTrack(choice.track.baseUrl, "de");
+      cues = await fetchTrack(choice.track.baseUrl, "de", trace);
       result.method = "youtube-übersetzung";
       if (!cues.length) {
-        const orig = await fetchTrack(choice.track.baseUrl, null);
+        const orig = await fetchTrack(choice.track.baseUrl, null, trace);
         if (orig.length) {
           cues = mergeCues(orig, 6000);
           const de = await translateTexts(cues.map((c) => c.text), choice.track.lang.slice(0, 2));
@@ -265,7 +272,8 @@ async function getDub(videoId) {
 
   if (!cues.length) {
     // Letzter Versuch: Transkript-Panel + Übersetzung
-    const orig = await transcriptFallback(videoId).catch(() => []);
+    const orig = await transcriptFallback(videoId).catch((e) => { trace.push("transkript: Fehler " + e.message); return []; });
+    trace.push("transkript: " + orig.length + " Sätze");
     if (orig.length) {
       cues = mergeCues(orig, 6000);
       const de = await translateTexts(cues.map((c) => c.text));
@@ -283,6 +291,7 @@ async function getDub(videoId) {
         : "Für dieses Video gibt es keine Untertitel"
     );
     err.status = 404;
+    err.trace = trace;
     throw err;
   }
 
