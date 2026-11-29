@@ -1,0 +1,57 @@
+<!--meta {
+  "title": "Aktuelles – BWM Umweltmesstechnik GmbH",
+  "description": "Neuigkeiten der BWM Umweltmesstechnik GmbH: Messen, Partnerschaften und soziales Engagement.",
+  "nav": "aktuelles"
+}-->
+    <section class="page-hero section--soft" style="padding-bottom:clamp(56px,6vw,90px)">
+      <div class="container">
+        <nav class="crumbs mono" aria-label="Brotkrumen"><a href="index.html">Home</a><span>/</span><span aria-current="page">Aktuelles</span></nav>
+        <div class="page-hero__grid">
+          <h1 class="h1" data-split>Aktuelles. <span class="muted">Neues aus der BWM.</span></h1>
+          <div class="page-hero__side reveal">
+            <span class="tag tag--white">News &amp; Engagement</span>
+            <p>Messeauftritte, Partnerschaften und unser Engagement – hier halten wir Sie auf dem Laufenden.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft section--tight" style="padding-top:0" aria-label="Neuester Beitrag">
+      <div class="container">
+        <article class="feature-post reveal" style="background:#fff">
+          <div class="feature-post__img"><img src="assets/img/service-messung.jpg" alt="C-Gesamt-Messeinrichtung im Analysenschrank"><span class="tag">Messe</span></div>
+          <div class="feature-post__body" style="background:var(--soft)">
+            <span class="tag tag--white">Neuester Beitrag</span>
+            <span class="mono mono--muted">21.06.2023 · Messehalle Hamburg</span>
+            <h2 class="h2">MEORGA MSR-Spezialmesse in Hamburg</h2>
+            <p>Bei der MEORGA stellen wir ein Gesamtkonzept einer kontinuierlichen C-Gesamt-Messeinrichtung der neusten Generation mit der ‚4 Zulassung aus.</p>
+            <div class="feature-post__foot">
+              <div class="author"><img src="assets/img/team-michael.jpg" alt=""><div><strong>BWM Umweltmesstechnik</strong><span class="mono mono--muted">Messeauftritt</span></div></div>
+              <a class="btn btn--sm" href="kontakt.html">Termin vereinbaren <span class="btn__box">{{arrow}}</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--soft" style="padding-top:0" aria-labelledby="all-news">
+      <div class="container">
+        <div class="sec-head" style="align-items:center;margin-bottom:28px">
+          <h2 class="h3" id="all-news">Alle Beiträge</h2>
+          <div class="chips" data-filter-group="#news-grid" role="group" aria-label="Beiträge filtern" style="justify-self:end">
+            <button class="chip" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+            <button class="chip" type="button" data-filter="messen" aria-pressed="false">Messen</button>
+            <button class="chip" type="button" data-filter="partner" aria-pressed="false">Partner</button>
+            <button class="chip" type="button" data-filter="engagement" aria-pressed="false">Engagement</button>
+          </div>
+        </div>
+        <div class="cards-3" id="news-grid">
+          {{> news-meorga}}
+          {{> news-partner}}
+          {{> news-ukraine}}
+          {{> news-ahrweiler}}
+        </div>
+      </div>
+    </section>
+
+{{> cta}}
