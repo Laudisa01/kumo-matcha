@@ -1,0 +1,62 @@
+    <section class="section section--tight" id="anfrage" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-box">
+          <div class="reveal">
+            <span class="tag tag--dark">Anfrage stellen</span>
+            <h2 class="h-cta" id="cta-title">Haben Sie Fragen?<br><span class="muted">Wir sind für Sie da.</span></h2>
+            <p class="lead">Füllen Sie einfach das Kontaktformular aus und wir setzen uns zeitnah mit Ihnen in Verbindung – oder rufen Sie uns täglich zwischen 08:00 und 16:00 Uhr an.</p>
+            <div class="contact-lines">
+              <a class="contact-line" href="mailto:info@bwm-umt.com">
+                <span class="contact-line__icon">{{i:mail}}</span>
+                <div><span class="mono">E-Mail</span><strong>info@bwm-umt.com</strong></div>
+                <svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+              </a>
+              <a class="contact-line" href="tel:+4981424609939">
+                <span class="contact-line__icon">{{i:phone}}</span>
+                <div><span class="mono">Niederlassung Süd · Olching</span><strong>+49 (8142) 4609939</strong></div>
+                <svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+              </a>
+              <a class="contact-line" href="tel:+4922418988799">
+                <span class="contact-line__icon">{{i:phone}}</span>
+                <div><span class="mono">Niederlassung Nord · Siegburg</span><strong>+49 (2241) 8988799</strong></div>
+                <svg class="ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <form class="form reveal" style="--d:.1s" data-mail="info@bwm-umt.com" data-subject="Anfrage über bwm-umt.com" novalidate>
+            <div class="field"><label for="f-name">Name *</label><input id="f-name" name="Name" autocomplete="name" placeholder="Max Mustermann" required></div>
+            <div class="field"><label for="f-firma">Firma</label><input id="f-firma" name="Firma" autocomplete="organization" placeholder="Musterwerk GmbH"></div>
+            <div class="field"><label for="f-mail">E-Mail *</label><input id="f-mail" name="E-Mail" type="email" autocomplete="email" placeholder="max@firma.de" required></div>
+            <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" placeholder="+49 …"></div>
+            <div class="field"><label for="f-thema">Anliegen</label>
+              <select id="f-thema" name="Anliegen" required>
+                <option value="" disabled selected>Bitte wählen</option>
+                <option>Fachberatung Emissionsmesstechnik</option>
+                <option>Engineering Messeinrichtungen</option>
+                <option>Montage &amp; Inbetriebnahme</option>
+                <option>Wartung &amp; Service</option>
+                <option>Reparatur in der Werkstatt</option>
+                <option>Leihmessgeräte</option>
+                <option>Schulungen</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-nl">Niederlassung</label>
+              <select id="f-nl" name="Niederlassung">
+                <option>Egal / weiß nicht</option>
+                <option>Süd · Olching</option>
+                <option>Nord · Siegburg</option>
+              </select>
+            </div>
+            <div class="field field--full"><label for="f-msg">Ihre Nachricht *</label><textarea id="f-msg" name="Nachricht" rows="3" placeholder="Anlage, Messeinrichtung, Termin – alles, was wir wissen sollten …" required></textarea></div>
+            <label class="check"><input type="checkbox" name="datenschutz" required><span>Ich bin mit den <a href="datenschutz.html">Datenschutzbestimmungen</a>, der Verwendung meiner Daten zur Verarbeitung meiner Anfrage und der Zusendung weiterer Informationen per E-Mail einverstanden. *</span></label>
+            <div class="form__foot">
+              <span class="mono">Wir antworten zeitnah.</span>
+              <button class="btn btn--light" type="submit">Abschicken <span class="btn__box">{{arrow}}</span></button>
+            </div>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="ruler" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
